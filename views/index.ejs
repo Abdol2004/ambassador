@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web3 Ambassador Hub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="icon-group">
+                    <svg class="icon-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2z" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h1 class="main-title">Web3 Ambassador Hub</h1>
+                <% if (totalPrograms > 0) { %>
+                    <p class="subtitle">Discover <%= totalPrograms %>+ Web3 ambassador programs</p>
+                <% } else { %>
+                    <p class="subtitle">Your curated collection of Web3 ambassador programs</p>
+                <% } %>
+                <div class="stats-badges">
+                    <div class="badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M3 3v18h18" stroke-width="2"/>
+                            <path d="M7 16l4-4 3 3 5-5" stroke-width="2"/>
+                        </svg>
+                        <span><%= totalPrograms %> Programs</span>
+                    </div>
+                    <div class="badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke-width="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6" stroke-width="2"/>
+                            <line x1="8" y1="2" x2="8" y2="6" stroke-width="2"/>
+                            <line x1="3" y1="10" x2="21" y2="10" stroke-width="2"/>
+                        </svg>
+                        <span>Manually Curated</span>
+                    </div>
+                    <div class="badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <line x1="12" y1="1" x2="12" y2="23" stroke-width="2"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke-width="2"/>
+                        </svg>
+                        <span>Earn Crypto</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Button -->
+        <a href="/admin" class="admin-button" title="Admin Panel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="12" cy="12" r="3" stroke-width="2"/>
+                <path d="M12 1v6m0 6v6M1 12h6m6 0h6" stroke-width="2"/>
+                <path d="M4.22 4.22l4.24 4.24m7.08 0l4.24-4.24M4.22 19.78l4.24-4.24m7.08 0l4.24 4.24" stroke-width="2"/>
+            </svg>
+        </a>
+
+        <!-- Search and Filters -->
+        <% if (totalPrograms > 0) { %>
+        <div class="controls">
+            <form method="GET" action="/" class="search-form">
+                <div class="search-container">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8" stroke-width="2"/>
+                        <path d="m21 21-4.35-4.35" stroke-width="2"/>
+                    </svg>
+                    <input 
+                        type="text" 
+                        name="search" 
+                        placeholder="Search programs by name, description, or earnings..." 
+                        value="<%= search %>"
+                        class="search-input"
+                    >
+                    <input type="hidden" name="platform" value="<%= platform %>">
+                    <input type="hidden" name="limit" value="<%= limit %>">
+                </div>
+            </form>
+
+            <div class="platform-filters">
+                <a href="/?platform=all&search=<%= search %>&limit=<%= limit %>" 
+                   class="filter-btn <%= platform === 'all' ? 'active' : '' %>">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="10" stroke-width="2"/>
+                        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke-width="2"/>
+                    </svg>
+                    All Platforms
+                    <% if (platform === 'all') { %>
+                        <span class="count-badge"><%= totalPrograms %></span>
+                    <% } %>
+                </a>
+                <a href="/?platform=Twitter&search=<%= search %>&limit=<%= limit %>" 
+                   class="filter-btn <%= platform === 'Twitter' ? 'active' : '' %>">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                    </svg>
+                    Twitter/X
+                </a>
+                <a href="/?platform=LinkedIn&search=<%= search %>&limit=<%= limit %>" 
+                   class="filter-btn <%= platform === 'LinkedIn' ? 'active' : '' %>">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                        <circle cx="4" cy="4" r="2"/>
+                    </svg>
+                    LinkedIn
+                </a>
+                <a href="/?platform=Facebook&search=<%= search %>&limit=<%= limit %>" 
+                   class="filter-btn <%= platform === 'Facebook' ? 'active' : '' %>">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                    </svg>
+                    Facebook
+                </a>
+                <a href="/?platform=Medium&search=<%= search %>&limit=<%= limit %>" 
+                   class="filter-btn <%= platform === 'Medium' ? 'active' : '' %>">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="10" stroke-width="2"/>
+                    </svg>
+                    Medium
+                </a>
+            </div>
+
+            <div class="pagination-controls">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" stroke-width="2"/>
+                </svg>
+                <span class="control-label">Show:</span>
+                <select onchange="window.location.href='/?search=<%= search %>&platform=<%= platform %>&limit=' + this.value" class="limit-select">
+                    <option value="12" <%= limit === 12 ? 'selected' : '' %>>12 per page</option>
+                    <option value="24" <%= limit === 24 ? 'selected' : '' %>>24 per page</option>
+                    <option value="48" <%= limit === 48 ? 'selected' : '' %>>48 per page</option>
+                    <option value="100" <%= limit === 100 ? 'selected' : '' %>>100 per page</option>
+                </select>
+                <span class="showing-text">
+                    Showing <%= ((currentPage - 1) * limit) + 1 %>-<%= Math.min(currentPage * limit, totalPrograms) %> of <%= totalPrograms %> programs
+                </span>
+            </div>
+        </div>
+        <% } %>
+
+        <!-- Programs Grid -->
+        <% if (programs.length === 0) { %>
+            <div class="empty-state">
+                <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2z" stroke-width="2"/>
+                </svg>
+                <h2 class="empty-title">No Programs Yet</h2>
+                <p class="empty-text">Visit the admin panel to start adding ambassador programs</p>
+                <a href="/admin" class="empty-button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="3" stroke-width="2"/>
+                        <path d="M12 1v6m0 6v6M1 12h6m6 0h6" stroke-width="2"/>
+                    </svg>
+                    Open Admin Panel
+                </a>
+            </div>
+        <% } else { %>
+            <div class="programs-grid">
+                <% programs.forEach(program => { %>
+                    <div class="program-card">
+                        <div class="platform-badge platform-<%= program.platform.toLowerCase() %>">
+                            <% if (program.platform === 'Twitter') { %>
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                                </svg>
+                            <% } else if (program.platform === 'LinkedIn') { %>
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                                    <circle cx="4" cy="4" r="2"/>
+                                </svg>
+                            <% } else if (program.platform === 'Facebook') { %>
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                                </svg>
+                            <% } else { %>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="12" cy="12" r="10" stroke-width="2"/>
+                                </svg>
+                            <% } %>
+                            <%= program.platform %>
+                        </div>
+
+                        <h3 class="program-name"><%= program.name %></h3>
+                        <p class="program-description"><%= program.description || 'No description available' %></p>
+
+                        <div class="earnings-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <line x1="12" y1="1" x2="12" y2="23" stroke-width="2"/>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke-width="2"/>
+                            </svg>
+                            <span><%= program.earnings %></span>
+                        </div>
+
+                        <div class="program-date">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke-width="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6" stroke-width="2"/>
+                                <line x1="8" y1="2" x2="8" y2="6" stroke-width="2"/>
+                                <line x1="3" y1="10" x2="21" y2="10" stroke-width="2"/>
+                            </svg>
+                            <span>Added: <%= new Date(program.createdAt).toLocaleDateString() %></span>
+                        </div>
+
+                        <a href="/programs/<%= program._id %>" class="view-details-button">
+                            View Details
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="9 18 15 12 9 6" stroke-width="2"/>
+                            </svg>
+                        </a>
+                    </div>
+                <% }) %>
+            </div>
+
+            <!-- Pagination -->
+            <% if (totalPages > 1) { %>
+                <div class="pagination">
+                    <% if (currentPage > 1) { %>
+                        <a href="/?page=<%= currentPage - 1 %>&search=<%= search %>&platform=<%= platform %>&limit=<%= limit %>" class="page-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="15 18 9 12 15 6" stroke-width="2"/>
+                            </svg>
+                        </a>
+                    <% } else { %>
+                        <button class="page-btn" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="15 18 9 12 15 6" stroke-width="2"/>
+                            </svg>
+                        </button>
+                    <% } %>
+
+                    <% 
+                    let startPage = Math.max(1, currentPage - 2);
+                    let endPage = Math.min(totalPages, currentPage + 2);
+                    for (let i = startPage; i <= endPage; i++) { 
+                    %>
+                        <a href="/?page=<%= i %>&search=<%= search %>&platform=<%= platform %>&limit=<%= limit %>" 
+                           class="page-btn <%= i === currentPage ? 'active' : '' %>">
+                            <%= i %>
+                        </a>
+                    <% } %>
+
+                    <% if (currentPage < totalPages) { %>
+                        <a href="/?page=<%= currentPage + 1 %>&search=<%= search %>&platform=<%= platform %>&limit=<%= limit %>" class="page-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="9 18 15 12 9 6" stroke-width="2"/>
+                            </svg>
+                        </a>
+                    <% } else { %>
+                        <button class="page-btn" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="9 18 15 12 9 6" stroke-width="2"/>
+                            </svg>
+                        </button>
+                    <% } %>
+                </div>
+            <% } %>
+        <% } %>
+    </div>
+</body>
+</html>

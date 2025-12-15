@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Program - Web3 Ambassador Hub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="edit-header">
+            <h1 class="edit-title">Edit Program</h1>
+            <a href="/admin" class="back-button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M3 12h18M3 12l9-9m-9 9l9 9" stroke-width="2"/>
+                </svg>
+                Back to Admin
+            </a>
+        </div>
+
+        <div class="edit-form-container">
+            <form action="/programs/<%= program._id %>?_method=PUT" method="POST" class="edit-form">
+                <div class="form-group">
+                    <label for="name">Program Name *</label>
+                    <input type="text" id="name" name="name" required value="<%= program.name %>">
+                </div>
+                <div class="form-group">
+                    <label for="earnings">Earnings Range *</label>
+                    <input type="text" id="earnings" name="earnings" required value="<%= program.earnings %>">
+                </div>
+                <div class="form-group">
+                    <label for="link">Application Link *</label>
+                    <input type="url" id="link" name="link" required value="<%= program.link %>">
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="4"><%= program.description || '' %></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="platform">Platform</label>
+                    <select id="platform" name="platform">
+                        <option value="Twitter" <%= program.platform === 'Twitter' ? 'selected' : '' %>>Twitter/X</option>
+                        <option value="LinkedIn" <%= program.platform === 'LinkedIn' ? 'selected' : '' %>>LinkedIn</option>
+                        <option value="Facebook" <%= program.platform === 'Facebook' ? 'selected' : '' %>>Facebook</option>
+                        <option value="Medium" <%= program.platform === 'Medium' ? 'selected' : '' %>>Medium</option>
+                        <option value="Manual" <%= program.platform === 'Manual' ? 'selected' : '' %>>Manual</option>
+                    </select>
+                </div>
+                <div class="edit-actions">
+                    <a href="/admin" class="btn-cancel">Cancel</a>
+                    <button type="submit" class="btn-submit">Update Program</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
